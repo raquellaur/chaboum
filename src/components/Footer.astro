@@ -1,0 +1,71 @@
+---
+import SocialLinks from './SocialLinks.astro';
+import { navLinks, site } from '../data/site';
+
+const year = new Date().getFullYear();
+const { location, rehearsals, association } = site;
+---
+
+<footer class="mt-auto border-t border-border bg-surface">
+	<div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-3 md:gap-8 md:py-14">
+		<section aria-labelledby="footer-brand">
+			<h2 id="footer-brand" class="font-display text-xl font-semibold">
+				{site.name}
+			</h2>
+			<p class="mt-1 text-sm font-medium text-brand">{site.tagline}</p>
+			<p class="mt-3 text-sm text-muted">
+				Une activité de l’association {association.name}.
+			</p>
+		</section>
+
+		<section aria-labelledby="footer-infos">
+			<h2 id="footer-infos" class="text-sm font-semibold tracking-wide text-ink uppercase">
+				Infos pratiques
+			</h2>
+			<ul class="mt-3 space-y-2 text-sm text-muted">
+				<li>
+					{location.commune} — {location.place} ({location.postalCode})
+				</li>
+				<li>
+					Répétitions : {rehearsals.day} {rehearsals.time}
+				</li>
+				<li>{rehearsals.venue}</li>
+			</ul>
+		</section>
+
+		<section aria-labelledby="footer-nav">
+			<h2 id="footer-nav" class="text-sm font-semibold tracking-wide text-ink uppercase">
+				Navigation
+			</h2>
+			<ul class="mt-3 space-y-2">
+				{
+					navLinks.map((link) => (
+						<li>
+							<a
+								href={link.href}
+								class="text-sm text-muted no-underline hover:text-brand"
+							>
+								{link.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</section>
+	</div>
+
+	<div class="border-t border-border">
+		<div
+			class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6 md:flex-row md:items-center md:justify-between"
+		>
+			<section aria-labelledby="footer-social">
+				<h2 id="footer-social" class="sr-only">Réseaux sociaux</h2>
+				<SocialLinks />
+			</section>
+
+			<p class="text-sm text-muted">
+				© {year} {site.name} — {association.name}
+			</p>
+		</div>
+	</div>
+</footer>

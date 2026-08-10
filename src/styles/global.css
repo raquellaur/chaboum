@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/*
+  Thème Chaboum (batucada)
+  ------------------------
+  Aligné sur le logo : teal / bleu-vert (~#409098)
+  Accent chaud pour l’énergie percussive (CTA)
+  Fond légèrement teinté teal (pas un blanc plat)
+*/
+
+@theme inline {
+	/* Polices (branchées sur l’API Fonts d’Astro) */
+	--font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+	--font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+
+	/* Couleurs de marque (logo Chaboum) */
+	--color-brand: #348088;
+	--color-brand-light: #409098;
+	--color-brand-dark: #27656c;
+	--color-accent: #e07a45;
+
+	/* Texte */
+	--color-ink: #1a2224;
+	--color-muted: #5a6e70;
+
+	/* Surfaces */
+	--color-canvas: #f0f6f6;
+	--color-surface: #ffffff;
+	--color-border: #c5d9db;
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		@apply bg-canvas font-sans text-ink antialiased;
+		/* Atmosphère légère teintée du teal Chaboum */
+		background-image: linear-gradient(
+			180deg,
+			#dcebec 0%,
+			var(--color-canvas) 28%,
+			var(--color-canvas) 100%
+		);
+		background-attachment: fixed;
+		min-height: 100vh;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		@apply font-display text-ink;
+	}
+
+	a {
+		@apply text-brand underline-offset-2 transition-colors hover:text-brand-dark;
+	}
+}

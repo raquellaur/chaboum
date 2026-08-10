@@ -1,23 +1,80 @@
+---
+import { Font } from 'astro:assets';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import '../styles/global.css';
+import { pageTitle, site } from '../data/site';
+
+interface Props {
+	/** Titre de la page (sans le nom du site). Ex. "Contact" → "Contact | Chaboum" */
+	title?: string;
+	/** Meta description ; sinon description par défaut du site */
+	description?: string;
+	/** Image Open Graph (chemin public ou URL absolue). Optionnel pour l’instant. */
+	ogImage?: string;
+}
+
+const { title, description = site.description, ogImage } = Astro.props;
+
+const fullTitle = pageTitle(title);
+const canonicalURL = site.url
+	? new URL(Astro.url.pathname, site.url)
+	: Astro.url;
+const ogImageURL = ogImage
+	? ogImage.startsWith('http')
+		? ogImage
+		: site.url
+			? new URL(ogImage, site.url).href
+			: ogImage
+	: undefined;
+---
+
 <!doctype html>
-<html lang="en">
+<html lang={site.lang}>
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+
+		<!-- SEO de base -->
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalURL} />
+
+		<!-- Open Graph -->
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="fr_FR" />
+		<meta property="og:site_name" content={site.name} />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalURL} />
+		{ogImageURL && <meta property="og:image" content={ogImageURL} />}
+
+		<!-- Twitter / X -->
+		<meta name="twitter:card" content={ogImageURL ? 'summary_large_image' : 'summary'} />
+		<meta name="twitter:title" content={fullTitle} />
+		<meta name="twitter:description" content={description} />
+		{ogImageURL && <meta name="twitter:image" content={ogImageURL} />}
+
+		<Font cssVariable="--font-syne" preload />
+		<Font cssVariable="--font-dm-sans" preload />
 	</head>
-	<body>
-		<slot />
+	<body class="flex min-h-screen flex-col">
+		<a
+			href="#contenu-principal"
+			class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-brand focus:px-4 focus:py-2 focus:text-white"
+		>
+			Aller au contenu
+		</a>
+
+		<Header />
+
+		<div id="contenu-principal" class="flex-1">
+			<slot />
+		</div>
+
+		<Footer />
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>

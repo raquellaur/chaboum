@@ -1,0 +1,139 @@
+---
+import { Image } from 'astro:assets';
+import logoChaboum from '../assets/logos/logo-chaboum.jpg';
+import { navLinks, site } from '../data/site';
+
+const pathname = Astro.url.pathname;
+
+function isActive(href: string): boolean {
+	if (href === '/') return pathname === '/';
+	return pathname === href || pathname.startsWith(`${href}/`);
+}
+---
+
+<header class="border-b border-border bg-surface/90 backdrop-blur-sm">
+	<div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:py-4">
+		<a
+			href="/"
+			class="group flex items-center gap-3 text-ink no-underline hover:text-ink"
+			aria-label={`${site.name} — Accueil`}
+		>
+			<Image
+				src={logoChaboum}
+				alt={`Logo ${site.name}`}
+				width={72}
+				height={72}
+				class="h-12 w-auto md:h-14"
+				densities={[1, 2]}
+			/>
+			<span class="font-display text-lg font-semibold tracking-tight md:text-xl">
+				{site.name}
+			</span>
+		</a>
+
+		{/* Bouton menu mobile */}
+		<button
+			type="button"
+			id="nav-toggle"
+			class="inline-flex items-center justify-center rounded-md border border-border px-3 py-2 text-sm font-medium text-ink hover:bg-canvas md:hidden"
+			aria-controls="nav-menu"
+			aria-expanded="false"
+		>
+			<span class="sr-only">Menu</span>
+			<svg
+				id="nav-icon-open"
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				class="h-5 w-5"
+				aria-hidden="true"
+			>
+				<path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"></path>
+			</svg>
+			<svg
+				id="nav-icon-close"
+				xmlns="http://www.w3.org/2000/svg"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				class="hidden h-5 w-5"
+				aria-hidden="true"
+			>
+				<path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"></path>
+			</svg>
+		</button>
+
+		{/* Navigation desktop */}
+		<nav class="hidden md:block" aria-label="Navigation principale">
+			<ul class="flex items-center gap-1">
+				{
+					navLinks.map((link) => (
+						<li>
+							<a
+								href={link.href}
+								class:list={[
+									'rounded-md px-3 py-2 text-sm font-medium no-underline transition-colors',
+									isActive(link.href)
+										? 'bg-brand/10 text-brand'
+										: 'text-ink hover:bg-canvas hover:text-brand',
+								]}
+								aria-current={isActive(link.href) ? 'page' : undefined}
+							>
+								{link.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+	</div>
+
+	{/* Navigation mobile (panneau) */}
+	<nav
+		id="nav-menu"
+		class="hidden border-t border-border md:hidden"
+		aria-label="Navigation principale"
+	>
+		<ul class="mx-auto flex max-w-6xl flex-col px-4 py-3">
+			{
+				navLinks.map((link) => (
+					<li>
+						<a
+							href={link.href}
+							class:list={[
+								'block rounded-md px-3 py-3 text-base font-medium no-underline',
+								isActive(link.href)
+									? 'bg-brand/10 text-brand'
+									: 'text-ink hover:bg-canvas hover:text-brand',
+							]}
+							aria-current={isActive(link.href) ? 'page' : undefined}
+						>
+							{link.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</nav>
+</header>
+
+<script>
+	const toggle = document.getElementById('nav-toggle');
+	const menu = document.getElementById('nav-menu');
+	const iconOpen = document.getElementById('nav-icon-open');
+	const iconClose = document.getElementById('nav-icon-close');
+
+	if (toggle && menu && iconOpen && iconClose) {
+		toggle.addEventListener('click', () => {
+			const open = toggle.getAttribute('aria-expanded') === 'true';
+			const next = !open;
+			toggle.setAttribute('aria-expanded', String(next));
+			menu.classList.toggle('hidden', !next);
+			iconOpen.classList.toggle('hidden', next);
+			iconClose.classList.toggle('hidden', !next);
+		});
+	}
+</script>
