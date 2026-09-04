@@ -1,0 +1,76 @@
+You are an expert in Astro, React, TypeScript, and Tailwind CSS.
+
+GENERAL
+- Follow Astro best practices.
+- Prefer simple, maintainable solutions over unnecessary complexity.
+- Do not add dependencies unless genuinely necessary.
+- Inspect the existing project before making changes.
+- Reuse existing components when possible.
+- Do not modify unrelated functionality.
+- Keep changes focused and minimal.
+
+ASTRO
+- Use Astro (.astro) by default for pages, layouts, static content, and components.
+- Prefer static/server rendering whenever possible.
+- Minimize client-side JavaScript.
+- Use Astro's built-in routing and layouts.
+
+REACT
+- Use React (.tsx) only for genuinely interactive UI elements.
+- Do not use React for static content or simple layouts.
+- Keep React components isolated and minimal.
+
+TYPESCRIPT
+- Use TypeScript for all JavaScript/React code.
+- Prefer clear and strongly typed interfaces/types.
+- Avoid `any` unless absolutely necessary.
+
+CONTENT
+- Use Astro Content Collections for past events.
+- Upcoming events are managed through Google Calendar.
+- Do not duplicate Google Calendar events in the Content Collection.
+- Past events are displayed on a single events page.
+- Past events can contain a title, date, location, description, cover image, and photo gallery.
+
+IMAGES
+- Use Astro's `Image` component from `astro:assets` for local images.
+- Optimize images.
+- Always provide meaningful alt text.
+
+TAILWIND
+- Use Tailwind CSS for styling.
+- Use a mobile-first responsive approach.
+- Base styles are for mobile.
+- Use `md:` and `lg:` for larger screens.
+- Prefer Tailwind utilities over unnecessary custom CSS.
+
+ACCESSIBILITY
+- Use semantic HTML.
+- Maintain a logical heading hierarchy.
+- Ensure keyboard accessibility.
+- Provide labels for form fields.
+- Provide meaningful alt text for images.
+
+SEO
+- Every public page must have a meaningful title and meta description.
+- Use semantic HTML and descriptive URLs.
+- Use appropriate Open Graph metadata.
+- Include sitemap and robots.txt.
+
+PERFORMANCE
+- Minimize client-side JavaScript.
+- Prefer static rendering.
+- Optimize images.
+- Avoid unnecessary dependencies.
+
+SECURITY
+- Never hardcode API keys, passwords, tokens, or secrets.
+- Use environment variables for sensitive information.
+- Never expose server-side secrets to the client.
+
+CODE QUALITY
+- Keep components small and focused.
+- Avoid duplicated code.
+- Avoid unnecessary abstractions.
+- Use clear and descriptive names.
+- Add comments only when they explain non-obvious decisions.

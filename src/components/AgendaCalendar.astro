@@ -1,0 +1,163 @@
+---
+import { buildAgendaMonths, type CalendarEvent } from '../lib/calendar';
+
+interface Props {
+	events: CalendarEvent[];
+}
+
+const { events } = Astro.props;
+const months = buildAgendaMonths(events);
+const weekDays = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+---
+
+<section class="mb-12" aria-labelledby="agenda-calendar-title">
+	<h2 id="agenda-calendar-title" class="text-2xl font-semibold tracking-tight md:text-3xl">
+		Calendrier
+	</h2>
+	<p class="mt-2 text-sm text-muted">
+		Les jours en couleur ont un événement — clique pour voir le détail.
+	</p>
+
+	<div
+		id="agenda-month-picker"
+		class="mt-8 max-w-md rounded-lg border border-border bg-surface p-4"
+		data-month-count={months.length}
+	>
+		<div class="flex items-center justify-between gap-2">
+			<button
+				type="button"
+				id="agenda-month-prev"
+				class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-ink transition-colors hover:bg-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40"
+				aria-controls="agenda-month-panels"
+				aria-label="Mois précédent"
+			>
+				<span aria-hidden="true">‹</span>
+			</button>
+
+			<p
+				id="agenda-month-label"
+				class="min-w-0 flex-1 text-center font-display text-lg font-semibold capitalize text-ink"
+				aria-live="polite"
+			>
+				{months[0]?.label}
+			</p>
+
+			<button
+				type="button"
+				id="agenda-month-next"
+				class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-ink transition-colors hover:bg-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-40"
+				aria-controls="agenda-month-panels"
+				aria-label="Mois suivant"
+			>
+				<span aria-hidden="true">›</span>
+			</button>
+		</div>
+
+		<div
+			class="mt-4 grid grid-cols-7 gap-1 text-center text-xs font-medium text-muted"
+			aria-hidden="true"
+		>
+			{weekDays.map((day) => <div class="py-1">{day}</div>)}
+		</div>
+
+		<div id="agenda-month-panels">
+			{
+				months.map((month, index) => (
+					<div
+						class:list={['agenda-month-panel', index !== 0 && 'hidden']}
+						data-month-index={index}
+						data-month-label={month.label}
+						role="grid"
+						aria-label={month.label}
+						{...(index === 0 ? {} : { hidden: true, inert: true })}
+					>
+						<div class="grid grid-cols-7 gap-1">
+							{month.weeks.map((week) =>
+								week.map((cell) => {
+									if (!cell) {
+										return <div class="aspect-square" />;
+									}
+
+									const hasEvents = cell.eventIds.length > 0;
+									const label = hasEvents
+										? `${cell.day} : ${cell.eventTitles.join(', ')}`
+										: `${cell.day}`;
+
+									if (hasEvents) {
+										return (
+											<a
+												href={`#${cell.eventIds[0]}`}
+												class:list={[
+													'flex aspect-square items-center justify-center rounded-md text-sm font-semibold no-underline transition-colors',
+													'bg-brand text-white hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
+													cell.isToday &&
+														'ring-2 ring-accent ring-offset-2 ring-offset-surface',
+												]}
+												aria-label={label}
+												title={cell.eventTitles.join(' · ')}
+											>
+												{cell.day}
+											</a>
+										);
+									}
+
+									return (
+										<div
+											class:list={[
+												'flex aspect-square items-center justify-center rounded-md text-sm text-muted',
+												cell.isToday &&
+													'font-semibold text-ink ring-2 ring-border ring-offset-2 ring-offset-surface',
+											]}
+											aria-label={label}
+										>
+											{cell.day}
+										</div>
+									);
+								}),
+							)}
+						</div>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<script>
+	const root = document.getElementById('agenda-month-picker');
+	const prev = document.getElementById('agenda-month-prev');
+	const next = document.getElementById('agenda-month-next');
+	const label = document.getElementById('agenda-month-label');
+	const panels = Array.from(document.querySelectorAll('.agenda-month-panel'));
+
+	if (root && prev instanceof HTMLButtonElement && next instanceof HTMLButtonElement && label) {
+		let index = 0;
+		const total = panels.length;
+
+		function showMonth(nextIndex) {
+			if (nextIndex < 0 || nextIndex >= total) return;
+			index = nextIndex;
+
+			panels.forEach((panel, i) => {
+				const active = i === index;
+				panel.classList.toggle('hidden', !active);
+				if (active) {
+					panel.removeAttribute('hidden');
+					panel.removeAttribute('inert');
+				} else {
+					panel.setAttribute('hidden', '');
+					panel.setAttribute('inert', '');
+				}
+			});
+
+			const activePanel = panels[index];
+			label.textContent = activePanel?.getAttribute('data-month-label') ?? '';
+			prev.disabled = index === 0;
+			next.disabled = index >= total - 1;
+		}
+
+		prev.addEventListener('click', () => showMonth(index - 1));
+		next.addEventListener('click', () => showMonth(index + 1));
+		showMonth(0);
+	}
+</script>

@@ -1,13 +1,15 @@
 ---
 import { Image } from 'astro:assets';
-import logoChaboum from '../assets/logos/logo-chaboum.jpg';
+import heroImage from '../assets/hero/troupe.jpg';
 import Button from '../components/Button.astro';
 import Layout from '../layouts/Layout.astro';
 import SocialLinks from '../components/SocialLinks.astro';
+import { formatCalendarTimeRange, getUpcomingCalendarEvents } from '../lib/calendar';
 import { site } from '../data/site';
 
 const { home, location, association } = site;
 const hasSocial = site.socialLinks.some((link) => link.href.trim() !== '');
+const [nextEvent] = await getUpcomingCalendarEvents(1);
 ---
 
 <Layout>
@@ -51,11 +53,11 @@ const hasSocial = site.socialLinks.some((link) => link.href.trim() !== '');
 
 				<div class="hero-visual flex justify-center md:justify-end">
 					<Image
-						src={logoChaboum}
-						alt={`Logo ${site.name}, troupe de batucada`}
-						width={420}
-						height={420}
-						class="h-auto w-56 drop-shadow-lg md:w-80 lg:w-96"
+						src={heroImage}
+						alt={`La troupe ${site.name} avec instruments de batucada`}
+						width={800}
+						height={800}
+						class="h-auto w-full max-w-sm rounded-lg object-cover shadow-lg md:max-w-md"
 						densities={[1, 2]}
 						loading="eager"
 						fetchpriority="high"
@@ -69,9 +71,27 @@ const hasSocial = site.socialLinks.some((link) => link.href.trim() !== '');
 			<h2 id="event-title" class="text-3xl font-semibold tracking-tight md:text-4xl">
 				{home.eventTitle}
 			</h2>
-			<p class="mt-4 max-w-2xl text-lg text-muted">
-				{home.eventPlaceholder}
-			</p>
+			{
+				nextEvent ? (
+					<div class="mt-6 max-w-2xl">
+						<p class="text-sm font-medium text-brand">
+							<time datetime={nextEvent.start.toISOString()}>
+								{formatCalendarTimeRange(
+									nextEvent.start,
+									nextEvent.end,
+									nextEvent.allDay,
+								)}
+							</time>
+						</p>
+						<p class="mt-2 text-2xl font-semibold text-ink">{nextEvent.title}</p>
+						{nextEvent.location && (
+							<p class="mt-2 text-muted">{nextEvent.location}</p>
+						)}
+					</div>
+				) : (
+					<p class="mt-4 max-w-2xl text-lg text-muted">{home.eventPlaceholder}</p>
+				)
+			}
 			<p class="mt-6">
 				<a href="/agenda" class="font-semibold text-brand no-underline hover:text-brand-dark">
 					Consulter l’agenda →
@@ -93,7 +113,7 @@ const hasSocial = site.socialLinks.some((link) => link.href.trim() !== '');
 				</p>
 				<p class="mt-6">
 					<a
-						href="/association"
+						href="/qui-sommes-nous"
 						class="font-semibold text-brand no-underline hover:text-brand-dark"
 					>
 						En savoir plus sur Chaboum →

@@ -16,10 +16,10 @@ export const site = {
 
 	/**
 	 * URL publique du site (sans slash final).
-	 * À renseigner avant le déploiement pour les balises Open Graph / canoniques.
-	 * Exemple : 'https://chaboum.fr'
+	 * Lue depuis la variable d’environnement SITE (voir `.env.example`).
+	 * Exemple : SITE=https://chaboum.fr
 	 */
-	url: '',
+	url: (import.meta.env.SITE as string | undefined)?.replace(/\/$/, '') ?? '',
 
 	association: {
 		name: 'Sous le Chêne',
@@ -39,7 +39,25 @@ export const site = {
 	},
 
 	/**
-	 * Contenu de la page /association — modifiable sans toucher au template.
+	 * Agenda Google Calendar (vue calendrier + fetch iCal).
+	 * Change `monthsAhead` pour afficher plus ou moins de mois (ex. 3, 6, 12).
+	 */
+	agenda: {
+		monthsAhead: 12,
+	},
+
+	/**
+	 * Coordonnées affichées + destination du formulaire de contact.
+	 */
+	contact: {
+		email: 'raquel.navega@gmail.com',
+		phone: '',
+		intro:
+			'Pour une animation, un atelier, ou toute question sur Chaboum, écris-nous via le formulaire. Nous te répondrons dès que possible.',
+	},
+
+	/**
+	 * Contenu de la page /qui-sommes-nous — modifiable sans toucher au template.
 	 */
 	about: {
 		metaDescription:
@@ -73,7 +91,7 @@ export const site = {
 	 */
 	socialLinks: [
 		{ label: 'Facebook', href: '' },
-		{ label: 'Instagram', href: '' },
+		{ label: 'Instagram', href: 'https://www.instagram.com/chaboumbatuc/' },
 		{ label: 'YouTube', href: '' },
 	],
 
@@ -96,7 +114,7 @@ export const site = {
 /** Liens de navigation principale (Header) */
 export const navLinks = [
 	{ href: '/', label: 'Accueil' },
-	{ href: '/association', label: "L'association" },
+	{ href: '/qui-sommes-nous', label: 'Qui sommes-nous?' },
 	{ href: '/agenda', label: 'Agenda' },
 	{ href: '/evenements', label: 'Événements' },
 	{ href: '/contact', label: 'Contact' },

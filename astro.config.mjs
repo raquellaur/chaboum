@@ -1,10 +1,21 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
-
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+
+/**
+ * URL publique du site (sans slash final).
+ * À définir dans `.env` : SITE=https://ton-domaine.fr
+ * Obligatoire pour le sitemap et les URLs absolues (OG, canonical).
+ */
+const siteUrl = process.env.SITE?.replace(/\/$/, '');
 
 // https://astro.build/config
 export default defineConfig({
+	site: siteUrl,
+	redirects: {
+		'/association': '/qui-sommes-nous',
+	},
 	vite: {
 		plugins: [tailwindcss()],
 	},
@@ -26,4 +37,5 @@ export default defineConfig({
 			subsets: ['latin', 'latin-ext'],
 		},
 	],
+	integrations: [sitemap()],
 });

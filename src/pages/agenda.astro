@@ -1,14 +1,78 @@
 ---
+import AgendaCalendar from '../components/AgendaCalendar.astro';
+import AgendaEvent from '../components/AgendaEvent.astro';
 import Layout from '../layouts/Layout.astro';
-import PagePlaceholder from '../components/PagePlaceholder.astro';
+import { getCalendarIcalUrl, getUpcomingCalendarEvents } from '../lib/calendar';
+import { site } from '../data/site';
+
+const events = await getUpcomingCalendarEvents();
+const hasCalendarConfigured = getCalendarIcalUrl() !== '';
 ---
 
 <Layout
 	title="Agenda"
 	description="Prochains événements et dates de Chaboum, troupe de batucada à Chabanière."
 >
-	<PagePlaceholder
-		title="Agenda"
-		intro="Les événements à venir seront synchronisés avec Google Calendar — contenu à venir."
-	/>
+	<main>
+		<header class="border-b border-border bg-surface">
+			<div class="mx-auto max-w-6xl px-4 py-14 md:py-16">
+				<p class="text-sm font-medium tracking-wide text-brand uppercase">
+					À venir
+				</p>
+				<h1 class="mt-3 text-4xl font-bold tracking-tight md:text-5xl">
+					Agenda
+				</h1>
+				<p class="mt-4 max-w-2xl text-lg text-muted">
+					Les prochaines dates de {site.name}, synchronisées avec Google Calendar.
+				</p>
+			</div>
+		</header>
+
+		<div class="mx-auto max-w-6xl px-4 py-10 md:py-14">
+			{
+				!hasCalendarConfigured ? (
+					<div class="max-w-2xl space-y-4 text-muted">
+						<p class="text-lg text-ink">
+							Le calendrier n’est pas encore connecté.
+						</p>
+						<ol class="list-decimal space-y-2 pl-5">
+							<li>Crée (ou ouvre) un Google Calendar pour Chaboum.</li>
+							<li>
+								Paramètres du calendrier → <strong>Intégrer le calendrier</strong> →
+								copie l’adresse secrète au format iCal (lien <code class="text-sm">.ics</code>).
+							</li>
+							<li>
+								Crée un fichier <code class="text-sm">.env</code> à la racine du projet :
+							</li>
+						</ol>
+						<pre class="overflow-x-auto rounded-md border border-border bg-surface p-4 text-sm text-ink">GOOGLE_CALENDAR_ICAL_URL=https://calendar.google.com/calendar/ical/…/basic.ics</pre>
+						<p>
+							Puis relance <code class="text-sm">npm run dev</code> ou redéploie sur Vercel
+							(en ajoutant la même variable d’environnement).
+						</p>
+					</div>
+				) : events.length === 0 ? (
+					<p class="max-w-2xl text-lg text-muted">
+						Aucun événement à venir pour le moment. Ajoute une date dans Google Calendar,
+						puis reconstruis / redéploie le site pour la voir apparaître.
+					</p>
+				) : (
+					<>
+						<AgendaCalendar events={events} />
+
+						<section aria-labelledby="agenda-list-title">
+							<h2 id="agenda-list-title" class="text-2xl font-semibold tracking-tight md:text-3xl">
+								Prochains événements
+							</h2>
+							<div class="mt-4">
+								{events.map((event) => (
+									<AgendaEvent event={event} />
+								))}
+							</div>
+						</section>
+					</>
+				)
+			}
+		</div>
+	</main>
 </Layout>

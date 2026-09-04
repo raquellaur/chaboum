@@ -1,0 +1,195 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+export type EventPhoto = {
+	src: ImageMetadata;
+	alt: string;
+};
+
+interface Props {
+	photos: EventPhoto[];
+	label: string;
+}
+
+const { photos, label } = Astro.props;
+const singlePhoto = photos.length === 1 ? photos[0] : null;
+const isCarousel = photos.length > 1;
+---
+
+{
+	singlePhoto && (
+		<figure class="overflow-hidden rounded-lg">
+			<Image
+				src={singlePhoto.src}
+				alt={singlePhoto.alt}
+				widths={[640, 960, 1280]}
+				sizes="(max-width: 768px) 100vw, 960px"
+				class="aspect-[4/3] h-auto w-full object-cover md:aspect-[16/10]"
+			/>
+		</figure>
+	)
+}
+
+{
+	isCarousel && (
+		<section
+			class="event-gallery"
+			aria-roledescription="carousel"
+			aria-label={label}
+		>
+			<div class="relative overflow-hidden rounded-lg bg-surface">
+				<div class="event-gallery-track">
+					{photos.map((photo, index) => (
+						<figure
+							class:list={['event-gallery-slide m-0', index !== 0 && 'hidden']}
+							data-slide-index={index}
+							aria-hidden={index !== 0}
+							{...(index === 0 ? {} : { hidden: true, inert: true })}
+						>
+							<Image
+								src={photo.src}
+								alt={photo.alt}
+								widths={[640, 960, 1280]}
+								sizes="(max-width: 768px) 100vw, 960px"
+								class="aspect-[4/3] h-auto w-full object-cover md:aspect-[16/10]"
+							/>
+						</figure>
+					))}
+				</div>
+
+				<button
+					type="button"
+					class="event-gallery-prev absolute top-1/2 left-2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-surface/90 text-ink shadow-sm transition-colors hover:bg-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:left-3"
+					aria-label="Photo précédente"
+				>
+					<span aria-hidden="true">‹</span>
+				</button>
+				<button
+					type="button"
+					class="event-gallery-next absolute top-1/2 right-2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-surface/90 text-ink shadow-sm transition-colors hover:bg-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:right-3"
+					aria-label="Photo suivante"
+				>
+					<span aria-hidden="true">›</span>
+				</button>
+			</div>
+
+			<div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+				<p class="event-gallery-status text-sm text-muted" aria-live="polite">
+					1 / {photos.length}
+				</p>
+				<div class="flex flex-wrap gap-2" aria-label="Choisir une photo">
+					{photos.map((photo, index) => (
+						<button
+							type="button"
+							class:list={[
+								'event-gallery-dot h-2.5 w-2.5 rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
+								index === 0 ? 'bg-brand' : 'bg-border hover:bg-muted',
+							]}
+							aria-label={`Aller à la photo ${index + 1} : ${photo.alt}`}
+							aria-current={index === 0 ? 'true' : undefined}
+							data-slide-index={index}
+						/>
+					))}
+				</div>
+			</div>
+		</section>
+	)
+}
+
+<script>
+	function initGallery(root) {
+		const slides = Array.from(root.querySelectorAll('.event-gallery-slide'));
+		const prev = root.querySelector('.event-gallery-prev');
+		const next = root.querySelector('.event-gallery-next');
+		const status = root.querySelector('.event-gallery-status');
+		const dots = Array.from(root.querySelectorAll('.event-gallery-dot'));
+		if (
+			slides.length < 2 ||
+			!(prev instanceof HTMLButtonElement) ||
+			!(next instanceof HTMLButtonElement)
+		) {
+			return;
+		}
+
+		let index = 0;
+		let touchStartX = 0;
+
+		function show(nextIndex) {
+			index = (nextIndex + slides.length) % slides.length;
+
+			slides.forEach((slide, i) => {
+				const active = i === index;
+				slide.classList.toggle('hidden', !active);
+				slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+				if (active) {
+					slide.removeAttribute('hidden');
+					slide.removeAttribute('inert');
+				} else {
+					slide.setAttribute('hidden', '');
+					slide.setAttribute('inert', '');
+				}
+			});
+
+			dots.forEach((dot, i) => {
+				const active = i === index;
+				dot.classList.toggle('bg-brand', active);
+				dot.classList.toggle('bg-border', !active);
+				dot.classList.toggle('hover:bg-muted', !active);
+				if (active) {
+					dot.setAttribute('aria-current', 'true');
+				} else {
+					dot.removeAttribute('aria-current');
+				}
+			});
+
+			if (status) {
+				status.textContent = `${index + 1} / ${slides.length}`;
+			}
+		}
+
+		prev.addEventListener('click', () => show(index - 1));
+		next.addEventListener('click', () => show(index + 1));
+
+		dots.forEach((dot) => {
+			dot.addEventListener('click', () => {
+				const target = Number(dot.getAttribute('data-slide-index'));
+				if (Number.isFinite(target)) show(target);
+			});
+		});
+
+		root.addEventListener('keydown', (event) => {
+			if (!(event instanceof KeyboardEvent)) return;
+			if (event.key === 'ArrowLeft') {
+				event.preventDefault();
+				show(index - 1);
+			}
+			if (event.key === 'ArrowRight') {
+				event.preventDefault();
+				show(index + 1);
+			}
+		});
+
+		root.addEventListener(
+			'touchstart',
+			(event) => {
+				if (!(event instanceof TouchEvent) || event.changedTouches.length === 0) return;
+				touchStartX = event.changedTouches[0].clientX;
+			},
+			{ passive: true },
+		);
+
+		root.addEventListener(
+			'touchend',
+			(event) => {
+				if (!(event instanceof TouchEvent) || event.changedTouches.length === 0) return;
+				const delta = event.changedTouches[0].clientX - touchStartX;
+				if (Math.abs(delta) < 40) return;
+				show(delta < 0 ? index + 1 : index - 1);
+			},
+			{ passive: true },
+		);
+	}
+
+	document.querySelectorAll('.event-gallery').forEach(initGallery);
+</script>

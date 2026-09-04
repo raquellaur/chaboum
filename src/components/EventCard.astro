@@ -1,6 +1,6 @@
 ---
-import { Image } from 'astro:assets';
 import { render } from 'astro:content';
+import EventGallery, { type EventPhoto } from './EventGallery.astro';
 import { formatEventDate, type EventEntry } from '../lib/events';
 
 interface Props {
@@ -10,6 +10,15 @@ interface Props {
 const { event } = Astro.props;
 const { title, date, location, description, cover, coverAlt, gallery } = event.data;
 const { Content } = await render(event);
+
+const photos: EventPhoto[] = [];
+if (cover) {
+	photos.push({ src: cover, alt: coverAlt ?? title });
+}
+for (const photo of gallery) {
+	if (cover && photo.src.src === cover.src) continue;
+	photos.push(photo);
+}
 ---
 
 <article class="scroll-mt-24 border-b border-border py-12 last:border-b-0 md:py-14">
@@ -30,43 +39,16 @@ const { Content } = await render(event);
 	</header>
 
 	{
-		cover && (
-			<figure class="mt-8 overflow-hidden rounded-lg">
-				<Image
-					src={cover}
-					alt={coverAlt ?? title}
-					widths={[640, 960, 1280]}
-					sizes="(max-width: 768px) 100vw, 960px"
-					class="h-auto w-full object-cover"
-				/>
-			</figure>
+		photos.length > 0 && (
+			<div class="mt-8">
+				<EventGallery photos={photos} label={`Photos — ${title}`} />
+			</div>
 		)
 	}
 
 	<div class="prose-event mt-8 max-w-3xl text-base leading-relaxed text-muted md:text-lg">
 		<Content />
 	</div>
-
-	{
-		gallery.length > 0 && (
-			<section class="mt-8" aria-label={`Photos — ${title}`}>
-				<h3 class="text-lg font-semibold text-ink">Photos</h3>
-				<ul class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
-					{gallery.map((photo) => (
-						<li>
-							<Image
-								src={photo.src}
-								alt={photo.alt}
-								widths={[320, 480, 640]}
-								sizes="(max-width: 768px) 50vw, 300px"
-								class="h-40 w-full rounded-md object-cover md:h-48"
-							/>
-						</li>
-					))}
-				</ul>
-			</section>
-		)
-	}
 </article>
 
 <style>
