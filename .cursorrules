@@ -26,11 +26,9 @@ TYPESCRIPT
 - Avoid `any` unless absolutely necessary.
 
 CONTENT
-- Use Astro Content Collections for past events.
-- Upcoming events are managed through Google Calendar.
-- Do not duplicate Google Calendar events in the Content Collection.
-- Past events are displayed on a single events page.
-- Past events can contain a title, date, location, description, cover image, and photo gallery.
+- Upcoming events: local `.ics` in `src/data/calendar/prestations/` and `src/data/calendar/repetitions/` (optional remote iCal URL counts as prestations).
+- Agenda calendar shows both kinds with different colors; the bottom list and home “next event” show prestations only.
+- Site copy and settings live mainly in `src/data/site.ts`.
 
 IMAGES
 - Use Astro's `Image` component from `astro:assets` for local images.

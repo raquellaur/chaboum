@@ -1,0 +1,124 @@
+---
+export type HomeVideo = {
+	id: string;
+	title: string;
+};
+
+interface Props {
+	videos: readonly HomeVideo[];
+	label: string;
+}
+
+const { videos, label } = Astro.props;
+const [featured, ...rest] = videos;
+---
+
+{
+	featured && (
+		<div class="video-gallery" data-video-gallery aria-label={label}>
+			<div class="video-gallery-item" data-video-id={featured.id}>
+				<button
+					type="button"
+					class="group relative block w-full overflow-hidden rounded-lg bg-brand-dark text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+					aria-label={`Lire la vidéo : ${featured.title}`}
+				>
+					<img
+						src={`https://i.ytimg.com/vi/${featured.id}/hqdefault.jpg`}
+						alt=""
+						width="1280"
+						height="720"
+						class="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+						loading="eager"
+						decoding="async"
+					/>
+					<span
+						class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent"
+						aria-hidden="true"
+					/>
+					<span
+						class="pointer-events-none absolute inset-0 flex items-center justify-center"
+						aria-hidden="true"
+					>
+						<span class="flex h-16 w-16 items-center justify-center rounded-full bg-accent text-white shadow-lg transition-transform duration-200 group-hover:scale-105 md:h-20 md:w-20">
+							<svg class="ml-1 h-7 w-7 md:h-8 md:w-8" viewBox="0 0 24 24" fill="currentColor">
+								<path d="M8 5.14v14l11-7-11-7z" />
+							</svg>
+						</span>
+					</span>
+					<span class="absolute inset-x-0 bottom-0 p-4 text-base font-semibold text-white md:p-5 md:text-lg">
+						{featured.title}
+					</span>
+				</button>
+			</div>
+
+			{
+				rest.length > 0 && (
+					<div class="mt-4 grid gap-4 md:grid-cols-2">
+						{rest.map((video) => (
+							<div class="video-gallery-item" data-video-id={video.id}>
+								<button
+									type="button"
+									class="group relative block w-full overflow-hidden rounded-lg bg-brand-dark text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+									aria-label={`Lire la vidéo : ${video.title}`}
+								>
+									<img
+										src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+										alt=""
+										width="640"
+										height="360"
+										class="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+										loading="lazy"
+										decoding="async"
+									/>
+									<span
+										class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent"
+										aria-hidden="true"
+									/>
+									<span
+										class="pointer-events-none absolute inset-0 flex items-center justify-center"
+										aria-hidden="true"
+									>
+										<span class="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-white shadow-lg transition-transform duration-200 group-hover:scale-105">
+											<svg class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+												<path d="M8 5.14v14l11-7-11-7z" />
+											</svg>
+										</span>
+									</span>
+									<span class="absolute inset-x-0 bottom-0 p-3 text-sm font-semibold text-white md:p-4 md:text-base">
+										{video.title}
+									</span>
+								</button>
+							</div>
+						))}
+					</div>
+				)
+			}
+		</div>
+	)
+}
+
+<script>
+	function loadYoutubePlayer(container: HTMLElement, videoId: string, title: string) {
+		const iframe = document.createElement('iframe');
+		iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+		iframe.title = title;
+		iframe.allow =
+			'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+		iframe.allowFullscreen = true;
+		iframe.loading = 'lazy';
+		iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+		iframe.className = 'aspect-video h-auto w-full rounded-lg';
+		container.replaceChildren(iframe);
+	}
+
+	document.querySelectorAll<HTMLElement>('[data-video-gallery] .video-gallery-item').forEach((item) => {
+		const videoId = item.dataset.videoId;
+		const button = item.querySelector('button');
+		if (!videoId || !(button instanceof HTMLButtonElement)) return;
+
+		button.addEventListener('click', () => {
+			const title = button.getAttribute('aria-label')?.replace(/^Lire la vidéo :\s*/, '') || 'Vidéo YouTube';
+			loadYoutubePlayer(item, videoId, title);
+		});
+	});
+</script>

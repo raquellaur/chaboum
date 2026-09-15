@@ -15,8 +15,19 @@ const weekDays = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
 		Calendrier
 	</h2>
 	<p class="mt-2 text-sm text-muted">
-		Les jours en couleur ont un événement — clique pour voir le détail.
+		Les jours colorés ont une date — clique sur une prestation pour voir le détail en bas.
 	</p>
+
+	<ul class="mt-4 flex flex-wrap gap-x-8 gap-y-3 text-base" aria-label="Légende">
+		<li class="inline-flex items-center gap-2.5 font-medium text-brand">
+			<span class="inline-block h-4 w-4 rounded-sm bg-brand" aria-hidden="true"></span>
+			Prestation
+		</li>
+		<li class="inline-flex items-center gap-2.5 font-medium text-accent">
+			<span class="inline-block h-4 w-4 rounded-sm bg-accent" aria-hidden="true"></span>
+			Répétition
+		</li>
+	</ul>
 
 	<div
 		id="agenda-month-picker"
@@ -78,26 +89,48 @@ const weekDays = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
 										return <div class="aspect-square" />;
 									}
 
-									const hasEvents = cell.eventIds.length > 0;
+									const hasEvents = cell.hasPrestation || cell.hasRepetition;
 									const label = hasEvents
 										? `${cell.day} : ${cell.eventTitles.join(', ')}`
 										: `${cell.day}`;
 
-									if (hasEvents) {
+									const dayClass = cell.hasPrestation
+										? 'bg-brand text-white hover:bg-brand-dark'
+										: 'bg-accent text-white hover:bg-[#c96a3a]';
+
+									if (hasEvents && cell.linkId) {
 										return (
 											<a
-												href={`#${cell.eventIds[0]}`}
+												href={`#${cell.linkId}`}
 												class:list={[
 													'flex aspect-square items-center justify-center rounded-md text-sm font-semibold no-underline transition-colors',
-													'bg-brand text-white hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
+													dayClass,
+													'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
 													cell.isToday &&
-														'ring-2 ring-accent ring-offset-2 ring-offset-surface',
+														'ring-2 ring-ink/30 ring-offset-2 ring-offset-surface',
 												]}
 												aria-label={label}
 												title={cell.eventTitles.join(' · ')}
 											>
 												{cell.day}
 											</a>
+										);
+									}
+
+									if (hasEvents) {
+										return (
+											<div
+												class:list={[
+													'flex aspect-square items-center justify-center rounded-md text-sm font-semibold',
+													dayClass,
+													cell.isToday &&
+														'ring-2 ring-ink/30 ring-offset-2 ring-offset-surface',
+												]}
+												aria-label={label}
+												title={cell.eventTitles.join(' · ')}
+											>
+												{cell.day}
+											</div>
 										);
 									}
 

@@ -95,6 +95,29 @@ export const site = {
 		{ label: 'YouTube', href: '' },
 	],
 
+	/**
+	 * Vidéos YouTube mises en avant sur l’accueil.
+	 * Ajoute un objet `{ id, title }` — `id` = fin de l’URL youtu.be/XXXX
+	 */
+	videos: {
+		title: 'La troupe en action',
+		lead: 'Percussions, énergie et jeu collectif — écoutez la bateria.',
+		items: [
+			{
+				id: 'pCPGVMY9GPw',
+				title: 'Por dentro do Ritmo — Unidos da Tijuca',
+			},
+			{
+				id: 'yOYKVz3T5ig',
+				title: 'Por dentro do Ritmo — Unidos de Bangu',
+			},
+			{
+				id: 'eU12K8fzzW8',
+				title: 'Por dentro do Ritmo — Inocentes de Belford Roxo',
+			},
+		],
+	},
+
 	/** Textes de la page d’accueil (faciles à modifier) */
 	home: {
 		headline: 'La batucada qui fait vibrer Chabanière',
@@ -104,7 +127,7 @@ export const site = {
 			"Chaboum est une fanfare de type batucada rattachée à l'association Sous le Chêne. Nous animons des événements locaux et proposons des ateliers réguliers pour apprendre et jouer ensemble.",
 		eventTitle: 'Prochain événement',
 		eventPlaceholder:
-			"L'agenda sera bientôt connecté à Google Calendar. En attendant, retrouvez les dates à venir sur la page Agenda.",
+			"Aucune date à venir pour le moment. Retrouvez l’agenda sur la page Agenda.",
 		practiceTitle: 'Rejoindre les ateliers',
 		practiceText:
 			'Les ateliers de la bateria se tiennent généralement le jeudi de 19h30 à 21h au gymnase de Saint-Didier-sous-Riverie.',
@@ -116,7 +139,6 @@ export const navLinks = [
 	{ href: '/', label: 'Accueil' },
 	{ href: '/qui-sommes-nous', label: 'Qui sommes-nous?' },
 	{ href: '/agenda', label: 'Agenda' },
-	{ href: '/evenements', label: 'Événements' },
 	{ href: '/contact', label: 'Contact' },
 ] as const;
 

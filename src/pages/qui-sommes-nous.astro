@@ -1,12 +1,31 @@
 ---
 import { Image } from 'astro:assets';
+import heroImage1 from '../assets/hero/image-accueil-1.jpg';
+import heroImage2 from '../assets/hero/image-accueil-2.jpg';
+import heroImage3 from '../assets/hero/image-accueil-3.jpg';
 import logoChaboum from '../assets/logos/logo-chaboum.jpg';
 import logoSousLeChene from '../assets/logos/logo-sous_le_chene.jpg';
 import Button from '../components/Button.astro';
+import EventGallery from '../components/EventGallery.astro';
 import Layout from '../layouts/Layout.astro';
 import { site } from '../data/site';
 
 const { about, association, location, rehearsals } = site;
+
+const troupePhotos = [
+	{
+		src: heroImage1,
+		alt: `La troupe ${site.name} posant avec instruments dans un parc`,
+	},
+	{
+		src: heroImage2,
+		alt: `La troupe ${site.name} en campagne avec surdos et caixas`,
+	},
+	{
+		src: heroImage3,
+		alt: `La troupe ${site.name} dans un champ au soleil couchant`,
+	},
+];
 ---
 
 <Layout title="Qui sommes-nous" description={about.metaDescription}>
@@ -37,39 +56,51 @@ const { about, association, location, rehearsals } = site;
 			</div>
 		</header>
 
-		<section class="mx-auto max-w-6xl px-4 py-14 md:py-16" aria-labelledby="batucada-title">
-			<h2 id="batucada-title" class="text-3xl font-semibold tracking-tight">
-				{about.batucadaTitle}
+		<section class="mx-auto max-w-6xl px-4 py-14 md:py-16" aria-labelledby="photos-title">
+			<h2 id="photos-title" class="text-3xl font-semibold tracking-tight">
+				La troupe en images
 			</h2>
-			<p class="mt-4 max-w-3xl text-lg text-muted">
-				{about.batucadaText}
+			<p class="mt-3 max-w-2xl text-lg text-muted">
+				Quelques moments de {site.name}, entre répétitions, sorties et plaisir de jouer ensemble.
 			</p>
+			<div class="mt-8 max-w-4xl">
+				<EventGallery photos={troupePhotos} label={`Photos de la troupe ${site.name}`} />
+			</div>
 		</section>
 
-		<section class="border-y border-border bg-surface" aria-labelledby="activities-title">
+		<section class="border-y border-border bg-surface" aria-labelledby="batucada-title">
 			<div class="mx-auto max-w-6xl px-4 py-14 md:py-16">
-				<h2 id="activities-title" class="text-3xl font-semibold tracking-tight">
-					{about.activitiesTitle}
+				<h2 id="batucada-title" class="text-3xl font-semibold tracking-tight">
+					{about.batucadaTitle}
+				</h2>
+				<p class="mt-4 max-w-3xl text-lg text-muted">
+					{about.batucadaText}
+				</p>
+			</div>
+		</section>
+
+		<section class="mx-auto max-w-6xl px-4 py-14 md:py-16" aria-labelledby="activities-title">
+			<h2 id="activities-title" class="text-3xl font-semibold tracking-tight">
+				{about.activitiesTitle}
+			</h2>
+			<ul class="mt-6 max-w-3xl list-disc space-y-3 pl-5 text-lg text-muted">
+				{about.activities.map((item) => <li>{item}</li>)}
+			</ul>
+		</section>
+
+		<section class="border-y border-border bg-surface" aria-labelledby="goals-title">
+			<div class="mx-auto max-w-6xl px-4 py-14 md:py-16">
+				<h2 id="goals-title" class="text-3xl font-semibold tracking-tight">
+					{about.goalsTitle}
 				</h2>
 				<ul class="mt-6 max-w-3xl list-disc space-y-3 pl-5 text-lg text-muted">
-					{about.activities.map((item) => <li>{item}</li>)}
+					{about.goals.map((item) => <li>{item}</li>)}
 				</ul>
 			</div>
 		</section>
 
-		<section class="mx-auto max-w-6xl px-4 py-14 md:py-16" aria-labelledby="goals-title">
-			<h2 id="goals-title" class="text-3xl font-semibold tracking-tight">
-				{about.goalsTitle}
-			</h2>
-			<ul class="mt-6 max-w-3xl list-disc space-y-3 pl-5 text-lg text-muted">
-				{about.goals.map((item) => <li>{item}</li>)}
-			</ul>
-		</section>
-
-		<section class="border-y border-border bg-surface" aria-labelledby="asso-title">
-			<div
-				class="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-14 md:flex-row md:items-center md:gap-12 md:py-16"
-			>
+		<section class="mx-auto max-w-6xl px-4 py-14 md:py-16" aria-labelledby="asso-title">
+			<div class="flex flex-col gap-8 md:flex-row md:items-center md:gap-12">
 				<div class="max-w-2xl">
 					<h2 id="asso-title" class="text-3xl font-semibold tracking-tight">
 						{about.associationTitle}
@@ -89,30 +120,32 @@ const { about, association, location, rehearsals } = site;
 			</div>
 		</section>
 
-		<section class="mx-auto max-w-6xl px-4 py-14 md:py-16" aria-labelledby="practice-title">
-			<h2 id="practice-title" class="text-3xl font-semibold tracking-tight">
-				{about.practiceTitle}
-			</h2>
-			<ul class="mt-6 max-w-3xl space-y-3 text-lg text-muted">
-				<li>
-					<span class="font-medium text-ink">Localisation :</span>
-					{' '}
-					{location.commune} ({location.place}, {location.postalCode} — {location.department})
-				</li>
-				<li>
-					<span class="font-medium text-ink">Répétitions :</span>
-					{' '}
-					généralement le {rehearsals.day} de {rehearsals.time} au {rehearsals.venue}.
-				</li>
-				<li>
-					<span class="font-medium text-ink">Rattachement :</span>
-					{' '}
-					association {association.name}
-				</li>
-			</ul>
-			<div class="mt-8 flex flex-wrap gap-3">
-				<Button href="/contact" variant="primary">Nous contacter</Button>
-				<Button href="/agenda" variant="accent">Voir l’agenda</Button>
+		<section class="border-t border-border bg-surface" aria-labelledby="practice-title">
+			<div class="mx-auto max-w-6xl px-4 py-14 md:py-16">
+				<h2 id="practice-title" class="text-3xl font-semibold tracking-tight">
+					{about.practiceTitle}
+				</h2>
+				<ul class="mt-6 max-w-3xl space-y-3 text-lg text-muted">
+					<li>
+						<span class="font-medium text-ink">Localisation :</span>
+						{' '}
+						{location.commune} ({location.place}, {location.postalCode} — {location.department})
+					</li>
+					<li>
+						<span class="font-medium text-ink">Répétitions :</span>
+						{' '}
+						généralement le {rehearsals.day} de {rehearsals.time} au {rehearsals.venue}.
+					</li>
+					<li>
+						<span class="font-medium text-ink">Rattachement :</span>
+						{' '}
+						association {association.name}
+					</li>
+				</ul>
+				<div class="mt-8 flex flex-wrap gap-3">
+					<Button href="/contact" variant="primary">Nous contacter</Button>
+					<Button href="/agenda" variant="accent">Voir l’agenda</Button>
+				</div>
 			</div>
 		</section>
 	</main>
