@@ -4,7 +4,7 @@
  * Hiérarchie de marque :
  * - Marque principale du site : **Chaboum** (troupe de batucada)
  * - Association porteuse : **Sous le Chêne**
- * - Logos : `src/assets/logos/logo-chaboum.jpg` et `logo-sous_le_chene.jpg`
+ * - Logos : `src/assets/logos/logo-chaboum.png` et `logo-sous_le_chene.jpg`
  */
 export const site = {
 	name: 'Chaboum',

@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import heroImage1 from '../assets/hero/image-accueil-1.jpg';
 import heroImage2 from '../assets/hero/image-accueil-2.jpg';
 import heroImage3 from '../assets/hero/image-accueil-3.jpg';
-import logoChaboum from '../assets/logos/logo-chaboum.jpg';
+import logoChaboum from '../assets/logos/logo-chaboum.png';
 import logoSousLeChene from '../assets/logos/logo-sous_le_chene.jpg';
 import Button from '../components/Button.astro';
 import EventGallery from '../components/EventGallery.astro';
@@ -48,9 +48,9 @@ const troupePhotos = [
 				<Image
 					src={logoChaboum}
 					alt={`Logo ${site.name}`}
-					width={220}
+					width={198}
 					height={220}
-					class="h-auto w-36 self-start md:w-44"
+					class="h-auto w-36 shrink-0 object-contain self-start md:w-44"
 					densities={[1, 2]}
 				/>
 			</div>
