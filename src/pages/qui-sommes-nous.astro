@@ -105,9 +105,11 @@ const troupePhotos = [
 					<h2 id="asso-title" class="text-3xl font-semibold tracking-tight">
 						{about.associationTitle}
 					</h2>
-					<p class="mt-4 text-lg text-muted">
-						{about.associationText}
-					</p>
+					<div class="mt-4 max-w-2xl space-y-4 text-lg text-muted">
+						{about.associationTexts.map((paragraph) => (
+							<p>{paragraph}</p>
+						))}
+					</div>
 				</div>
 				<Image
 					src={logoSousLeChene}

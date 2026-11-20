@@ -14,9 +14,17 @@ interface Props {
 	autoplayMs?: number;
 	/** Style clair (défaut) ou sombre pour le hero. */
 	tone?: 'light' | 'dark';
+	/** Indication de largeur pour le choix de la source. */
+	sizes?: string;
 }
 
-const { photos, label, autoplayMs = 0, tone = 'light' } = Astro.props;
+const {
+	photos,
+	label,
+	autoplayMs = 0,
+	tone = 'light',
+	sizes = '(max-width: 768px) 100vw, 28rem',
+} = Astro.props;
 const singlePhoto = photos.length === 1 ? photos[0] : null;
 const isCarousel = photos.length > 1;
 const isDark = tone === 'dark';
@@ -65,7 +73,7 @@ const isDark = tone === 'dark';
 								src={photo.src}
 								alt={photo.alt}
 								widths={[640, 960, 1280]}
-								sizes="(max-width: 768px) 100vw, 28rem"
+								sizes={sizes}
 								class="aspect-[4/3] h-auto w-full object-cover"
 								loading={index === 0 ? 'eager' : 'lazy'}
 								fetchpriority={index === 0 ? 'high' : undefined}

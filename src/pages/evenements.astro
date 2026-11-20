@@ -1,0 +1,49 @@
+---
+import EventCard from '../components/EventCard.astro';
+import Layout from '../layouts/Layout.astro';
+import { getPastEvents } from '../lib/events';
+import { site } from '../data/site';
+
+const events = await getPastEvents();
+---
+
+<Layout
+	title="Historique"
+	description="Retrouvez les événements passés de Chaboum, troupe de batucada à Chabanière — photos et souvenirs."
+>
+	<main>
+		<header class="border-b border-border bg-surface">
+			<div class="mx-auto max-w-6xl px-4 py-14 md:py-16">
+				<p class="text-sm font-medium tracking-wide text-brand uppercase">
+					Souvenirs
+				</p>
+				<h1 class="mt-3 text-4xl font-bold tracking-tight md:text-5xl">
+					Historique
+				</h1>
+				<p class="mt-4 max-w-2xl text-lg text-muted">
+					Les prestations et ateliers de {site.name}, du plus récent au plus ancien.
+				</p>
+			</div>
+		</header>
+
+		{
+			events.length > 0 ? (
+				<div class="mx-auto max-w-6xl px-4">
+					{events.map((event) => (
+						<EventCard event={event} />
+					))}
+				</div>
+			) : (
+				<div class="mx-auto max-w-6xl px-4 py-16">
+					<p class="text-lg text-muted">
+						Aucun événement pour le moment. Ajoute un fichier Markdown dans{' '}
+						<code class="rounded bg-surface px-1.5 py-0.5 text-sm text-ink">
+							src/content/events/
+						</code>
+						.
+					</p>
+				</div>
+			)
+		}
+	</main>
+</Layout>

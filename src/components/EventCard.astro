@@ -1,0 +1,79 @@
+---
+import { render } from 'astro:content';
+import EventGallery, { type EventPhoto } from './EventGallery.astro';
+import { formatEventDate, type EventEntry } from '../lib/events';
+
+interface Props {
+	event: EventEntry;
+}
+
+const { event } = Astro.props;
+const { title, date, location, description, cover, coverAlt, gallery } = event.data;
+const { Content } = await render(event);
+
+const photos: EventPhoto[] = [];
+if (cover) {
+	photos.push({ src: cover, alt: coverAlt ?? title });
+}
+for (const photo of gallery) {
+	if (cover && photo.src.src === cover.src) continue;
+	photos.push(photo);
+}
+---
+
+<article class="scroll-mt-24 border-b border-border py-12 last:border-b-0 md:py-14">
+	<header class="max-w-3xl">
+		<p class="text-sm font-medium text-brand">
+			<time datetime={date.toISOString()}>{formatEventDate(date)}</time>
+			{
+				location && (
+					<>
+						<span aria-hidden="true"> · </span>
+						<span>{location}</span>
+					</>
+				)
+			}
+		</p>
+		<h2 class="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">{title}</h2>
+		<p class="mt-3 text-lg text-muted">{description}</p>
+	</header>
+
+	{
+		photos.length > 0 && (
+			<div class="mt-8">
+				<EventGallery photos={photos} label={`Photos — ${title}`} />
+			</div>
+		)
+	}
+
+	<div class="prose-event mt-8 max-w-3xl text-base leading-relaxed text-muted md:text-lg">
+		<Content />
+	</div>
+</article>
+
+<style>
+	.prose-event :global(h2),
+	.prose-event :global(h3) {
+		margin-top: 1.25em;
+		margin-bottom: 0.5em;
+		color: var(--color-ink);
+		font-family: var(--font-display);
+		font-weight: 600;
+	}
+
+	.prose-event :global(p) {
+		margin: 0.75em 0;
+	}
+
+	.prose-event :global(ul) {
+		margin: 0.75em 0;
+		padding-left: 1.25em;
+		list-style: disc;
+	}
+
+	.prose-event :global(a) {
+		color: var(--color-brand);
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+</style>

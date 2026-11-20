@@ -28,6 +28,7 @@ TYPESCRIPT
 CONTENT
 - Upcoming events: local `.ics` in `src/data/calendar/prestations/` and `src/data/calendar/repetitions/` (optional remote iCal URL counts as prestations).
 - Agenda calendar shows both kinds with different colors; the bottom list and home “next event” show prestations only.
+- Past events (historique): Astro Content Collections in `src/content/events/`, page `/evenements`.
 - Site copy and settings live mainly in `src/data/site.ts`.
 
 IMAGES

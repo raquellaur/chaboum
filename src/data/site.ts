@@ -80,8 +80,11 @@ export const site = {
 			'Accueillir les curieux et les musicien·nes, débutant·es ou confirmé·es',
 		],
 		associationTitle: 'Association Sous le Chêne',
-		associationText:
-			"Chaboum est une activité rattachée à l'association Sous le Chêne. C’est cette association qui porte le projet sur la commune de Chabanière.",
+		associationTexts: [
+			'L’association est facilitatrice de projets soutenant la création du lien social et du développement local : Café villageois, percussions, groupement d’achat d’agrumes…',
+			'Ces projets portés par des collectifs autogérés répondent à différentes valeurs communes : le partage, la bienveillance, la préservation de l’environnement et de l’humain, l’éco-citoyenneté, l’alimentation respectueuse, l’ouverture culturelle et éducative.',
+			'Le café villageois, le groupe de percussions brésiliennes (Batucada), le jardin partagé, le groupement d’achat des agrumes de Sicile, le groupement d’achat de pains, farine et pâtes, les ateliers enfants et familles sont tous des collectifs autogérés de l’association Sous le Chêne.',
+		],
 		practiceTitle: 'Informations pratiques',
 	},
 
@@ -90,7 +93,7 @@ export const site = {
 	 * Laisse `href` vide pour masquer un réseau.
 	 */
 	socialLinks: [
-		{ label: 'Facebook', href: '' },
+		{ label: 'Facebook', href: 'https://www.facebook.com/share/1CorshKd4x/' },
 		{ label: 'Instagram', href: 'https://www.instagram.com/chaboumbatuc/' },
 		{ label: 'YouTube', href: '' },
 	],
@@ -104,16 +107,8 @@ export const site = {
 		lead: 'Percussions, énergie et jeu collectif — écoutez la bateria.',
 		items: [
 			{
-				id: 'pCPGVMY9GPw',
-				title: 'Por dentro do Ritmo — Unidos da Tijuca',
-			},
-			{
-				id: 'yOYKVz3T5ig',
-				title: 'Por dentro do Ritmo — Unidos de Bangu',
-			},
-			{
-				id: 'eU12K8fzzW8',
-				title: 'Por dentro do Ritmo — Inocentes de Belford Roxo',
+				id: '53mVqvIq1n4',
+				title: 'Chaboum Batucada',
 			},
 		],
 	},
@@ -139,6 +134,7 @@ export const navLinks = [
 	{ href: '/', label: 'Accueil' },
 	{ href: '/qui-sommes-nous', label: 'Qui sommes-nous?' },
 	{ href: '/agenda', label: 'Agenda' },
+	{ href: '/evenements', label: 'Historique' },
 	{ href: '/contact', label: 'Contact' },
 ] as const;
 
