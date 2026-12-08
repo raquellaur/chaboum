@@ -50,7 +50,7 @@ export const site = {
 	 * Coordonnées affichées + destination du formulaire de contact.
 	 */
 	contact: {
-		email: 'raquel.navega@gmail.com',
+		email: 'chaboumpercu@gmail.com',
 		phone: '',
 		intro:
 			'Pour une animation, un atelier, ou toute question sur Chaboum, écris-nous via le formulaire. Nous te répondrons dès que possible.',

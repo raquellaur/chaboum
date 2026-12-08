@@ -132,7 +132,7 @@ agenda: {
   monthsAhead: 12, // 3, 6, 12…
 },
 contact: {
-  email: 'raquel.navega@gmail.com',
+  email: 'chaboumpercu@gmail.com',
   phone: '',
   intro: '…',
 },
@@ -293,7 +293,7 @@ videos: {
 | Composant | `src/components/ContactForm.astro` |
 | Validation | JavaScript côté navigateur (nom, e-mail, message) |
 | Envoi | **FormSubmit** (`https://formsubmit.co/ajax/…`) |
-| Destination | `site.contact.email` (actuellement `raquel.navega@gmail.com`) |
+| Destination | `site.contact.email` (actuellement `chaboumpercu@gmail.com`) |
 
 Pas de serveur mail Astro dédié : FormSubmit reçoit le POST et envoie l’e-mail.
 
